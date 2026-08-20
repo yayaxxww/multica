@@ -105,5 +105,10 @@
     "export_png": "Download PNG",
     "export_svg": "Download SVG",
     "export_source": "Download .mmd"
+  },
+  "markmap": {
+    "render_error": "Unable to render mind map.",
+    "rendering": "Rendering mind map…",
+    "viewer_title": "Mind map"
   }
 }

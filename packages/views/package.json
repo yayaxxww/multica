@@ -88,6 +88,8 @@
     "hast-util-to-html": "^9.0.5",
     "katex": "catalog:",
     "lowlight": "^3.3.0",
+    "markmap-common": "catalog:",
+    "markmap-view": "catalog:",
     "mdast-util-from-markdown": "^2.0.3",
     "mermaid": "catalog:",
     "motion": "^12.38.0",

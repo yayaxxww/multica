@@ -9,6 +9,7 @@ import { copyText } from "@multica/ui/lib/clipboard";
 import { useDebouncedValue } from "../../common/use-debounced-value";
 import { useT } from "../../i18n";
 import { MermaidDiagram } from "../mermaid-diagram";
+import { MarkmapDiagram } from "../markmap-diagram";
 import { CodeBlockIframe } from "../code-block-iframe";
 
 // Coalesces fast keystrokes before re-rendering live previews.
@@ -32,10 +33,15 @@ function CodeBlockView({ node }: NodeViewProps) {
   const [view, setView] = useState<"preview" | "source">("preview");
   const language = node.attrs.language || "";
   const isMermaid = language === "mermaid";
+  const isMarkmap = language === "markmap";
   const isHtml = language === "html";
   const chart = node.textContent;
   const debouncedChart = useDebouncedValue(
     isMermaid ? chart : "",
+    PREVIEW_DEBOUNCE_MS,
+  );
+  const debouncedMarkmapChart = useDebouncedValue(
+    isMarkmap ? chart : "",
     PREVIEW_DEBOUNCE_MS,
   );
   const debouncedHtml = useDebouncedValue(
@@ -64,6 +70,11 @@ function CodeBlockView({ node }: NodeViewProps) {
           className="mermaid-diagram-preview mb-1"
         >
           <MermaidDiagram chart={debouncedChart} />
+        </div>
+      )}
+      {isMarkmap && debouncedMarkmapChart.trim() && (
+        <div contentEditable={false} className="mb-1">
+          <MarkmapDiagram chart={debouncedMarkmapChart} />
         </div>
       )}
       {isHtml && showHtmlPreview && (

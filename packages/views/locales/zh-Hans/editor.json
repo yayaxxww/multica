@@ -105,5 +105,10 @@
     "export_png": "下载 PNG",
     "export_svg": "下载 SVG",
     "export_source": "下载 .mmd"
+  },
+  "markmap": {
+    "render_error": "无法渲染思维导图。",
+    "rendering": "渲染思维导图中…",
+    "viewer_title": "思维导图"
   }
 }

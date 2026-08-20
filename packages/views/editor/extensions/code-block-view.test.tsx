@@ -24,6 +24,10 @@ vi.mock("../mermaid-diagram", () => ({
   MermaidDiagram: () => null,
 }));
 
+vi.mock("../markmap-diagram", () => ({
+  MarkmapDiagram: () => null,
+}));
+
 vi.mock("../../i18n", () => ({
   useT: () => ({
     t: (sel: (s: Record<string, Record<string, string>>) => string) =>

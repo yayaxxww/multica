@@ -34,6 +34,8 @@ catalog:
   rehype-katex: "^7.0.1"
   remark-math: "^6.0.0"
   mermaid: "^11.14.0"
+  markmap-view: "^0.18.12"
+  markmap-common: "^0.18.9"
 
   # Icons
   lucide-react: "^1.0.1"

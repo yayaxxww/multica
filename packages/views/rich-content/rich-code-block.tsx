@@ -37,6 +37,10 @@ import {
   HtmlBlockPreview,
   HTML_BLOCK_PREVIEW_HEIGHT_PX,
 } from "../editor/html-block-preview";
+import {
+  MarkmapDiagram,
+  MARKMAP_PREVIEW_HEIGHT_PX,
+} from "../editor/markmap-diagram";
 import { highlightCode } from "../editor/syntax-highlight";
 import { LazyRichBlock } from "./lazy-rich-block";
 
@@ -44,12 +48,12 @@ import { LazyRichBlock } from "./lazy-rich-block";
  * Languages that may become a rich block. Anything else — including unknown
  * and absent languages — renders as static highlighted code.
  */
-export type RichFenceLanguage = "mermaid" | "html";
+export type RichFenceLanguage = "mermaid" | "html" | "markmap";
 
 export function isRichFenceLanguage(
   language: string | undefined,
 ): language is RichFenceLanguage {
-  return language === "mermaid" || language === "html";
+  return language === "mermaid" || language === "html" || language === "markmap";
 }
 
 /**
@@ -69,6 +73,7 @@ export function shouldUpgradeFence(
 // memo additionally keeps it from re-rendering.
 const MemoMermaidDiagram = memo(MermaidDiagram);
 const MemoHtmlBlockPreview = memo(HtmlBlockPreview);
+const MemoMarkmapDiagram = memo(MarkmapDiagram);
 
 /**
  * Static lowlight-highlighted `<code>`, matching the editable Tiptap code
@@ -179,9 +184,10 @@ export function RichFenceBlock({
   language: RichFenceLanguage;
   body: string;
 }) {
-  // Split into two components so the Mermaid-only height hook is never called
-  // conditionally.
+  // Split into separate components so the Mermaid-only height hook is never
+  // called conditionally.
   if (language === "mermaid") return <MermaidFenceBlock chart={body} />;
+  if (language === "markmap") return <MarkmapFenceBlock chart={body} />;
   return <HtmlFenceBlock html={body} />;
 }
 
@@ -219,6 +225,15 @@ function HtmlFenceBlock({ html }: { html: string }) {
   return (
     <LazyRichBlock reservedHeightPx={HTML_BLOCK_PREVIEW_HEIGHT_PX} sourceKey={html}>
       <MemoHtmlBlockPreview html={html} />
+    </LazyRichBlock>
+  );
+}
+
+function MarkmapFenceBlock({ chart }: { chart: string }) {
+  // Fixed preview height, same reasoning as the HTML preview above.
+  return (
+    <LazyRichBlock reservedHeightPx={MARKMAP_PREVIEW_HEIGHT_PX} sourceKey={chart}>
+      <MemoMarkmapDiagram chart={chart} />
     </LazyRichBlock>
   );
 }

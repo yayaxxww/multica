@@ -99,6 +99,11 @@
     "export_svg": "SVG をダウンロード",
     "export_source": ".mmd をダウンロード"
   },
+  "markmap": {
+    "render_error": "マインドマップを描画できません。",
+    "rendering": "マインドマップを描画中…",
+    "viewer_title": "マインドマップ"
+  },
   "slash_command": {
     "no_skills_configured": "設定済みスキルなし",
     "no_results": "一致するスキルなし",
